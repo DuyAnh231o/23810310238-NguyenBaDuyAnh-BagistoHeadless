@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>Kết quả Lab - Nguyễn Ngọc Sơn</title>
+<style>
+/* Reset cơ bản */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(160deg, #f0f4f8, #e8f1f5);
+    color: #333;
+    min-height: 100vh;
+}
+
+/* Header hiện đại với gradient nhẹ và bóng */
+.header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 60px 20px 40px;
+    text-align: center;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.student-info {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffeb3b;
+    text-transform: uppercase;
+}
+
+/* Container sản phẩm */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 50px 20px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+/* Card sản phẩm hiện đại */
+.card {
+    background: #ffffff;
+    border-radius: 25px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.6s;
+    opacity: 0;
+}
+
+.card.visible {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Tên sản phẩm */
+.product-name {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 15px 0;
+    color: #333;
+    min-height: 55px;
+}
+
+/* Giá sản phẩm */
+.product-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #e91e63;
+    margin: 10px 0 25px 0;
+}
+
+/* Nút chi tiết */
+.btn-detail {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-detail:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Thông báo loading / lỗi */
+#product-list p {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+}
+
+/* Fade-in stagger animation */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>BÀI THỰC HÀNH HEADLESS COMMERCE</h1>
+    <div class="student-info">Sinh viên: Nguyễn Ngọc Sơn - MSSV: 23810310424</div>
+</div>
+
+<div class="container" id="product-list">
+    <p>Đang tải danh sách sản phẩm từ Bagisto API...</p>
+</div>
+
+<script>
+async function fetchProducts() {
+    try {
+        const response = await fetch('http://127.0.0.1:8000/graphql', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                query: `
+                    query {
+                        products {
+                            id
+                            name
+                            price
+                            description
+                        }
+                    }
+                `
+            })
+        });
+
+        const result = await response.json();
+        const products = result.data.products;
+        const listContainer = document.getElementById('product-list');
+        listContainer.innerHTML = '';
+
+        products.forEach((product, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            const formattedPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(product.price || 0);
+            card.innerHTML = `
+                <h3 class="product-name">${product.name}</h3>
+                <p class="product-price">${formattedPrice}</p>
+                <button class="btn-detail">Chi tiết</button>
+            `;
+            listContainer.appendChild(card);
+
+            setTimeout(() => {
+                card.classList.add('visible');
+                card.style.animation = `fadeInUp 0.6s ease forwards`;
+            }, index * 150);
+        });
+
+    } catch (error) {
+        console.error("Lỗi kết nối API:", error);
+        document.getElementById('product-list').innerHTML = "<p style='color:red'>Không thể kết nối API. Hãy kiểm tra 'php artisan serve' và CORS.</p>";
+    }
+}
+
+fetchProducts();
+</script>
+
+</body>
+</html>
