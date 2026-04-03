@@ -1,148 +1,189 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta name="google" content="notranslate">
-    <title>Kết quả Lab - Bùi Việt Hoàng</title>
-    <style>
-        /* CSS để giao diện trông chuyên nghiệp và nổi bật */
-        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; }
-        
-        /* Header với màu sắc nổi bật theo yêu cầu */
-        .header { 
-            background: linear-gradient(135deg, #2c3e50, #2980b9); 
-            color: white; 
-            padding: 30px; 
-            text-align: center; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-        }
-        .header h1 { margin: 0; font-size: 24px; }
-        .student-info { 
-            color: #ffcc00; /* Màu vàng nổi bật cho Họ tên và MSSV */
-            font-size: 20px; 
-            margin-top: 10px;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>Kết quả Lab - Nguyễn Bá Duy Anh</title>
+<style>
+/* Reset cơ bản */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-        /* Bố cục danh sách sản phẩm dạng thẻ (Cards) */
-        .container { 
-            display: flex; 
-            flex-wrap: wrap; 
-            gap: 25px; 
-            padding: 40px; 
-            justify-content: center; 
-        }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(160deg, #f0f4f8, #d9e2ec);
+    color: #333;
+}
 
-        /* Thiết kế thẻ Card cho mỗi sản phẩm */
-        .card { 
-            background: white; 
-            border-radius: 12px; 
-            width: 260px; 
-            padding: 20px; 
-            text-align: center; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
-            transition: transform 0.3s;
-        }
-        .card:hover { transform: translateY(-5px); }
-        
-        .product-name { color: #333; font-size: 18px; height: 50px; overflow: hidden; }
-        
-        /* Định dạng giá tiền */
-        .product-price { 
-            color: #27ae60; 
-            font-size: 22px; 
-            font-weight: bold; 
-            margin: 15px 0; 
-        }
+/* Header hiện đại */
+.header {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    position: relative;
+    overflow: hidden;
+}
 
-        /* Nút chi tiết */
-        .btn-detail { 
-            background-color: #e67e22; 
-            color: white; 
-            border: none; 
-            padding: 10px 20px; 
-            border-radius: 5px; 
-            cursor: pointer; 
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        .btn-detail:hover { background-color: #d35400; }
-    </style>
+.header h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    letter-spacing: 1.2px;
+}
+
+.student-info {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffea00; /* vàng nổi bật */
+    text-transform: uppercase;
+}
+
+/* Container sản phẩm */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 50px 20px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+/* Card sản phẩm hiện đại */
+.card {
+    background: linear-gradient(145deg, #ffffff, #f5f7fa);
+    border-radius: 20px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    transition: transform 0.4s, box-shadow 0.4s, opacity 0.6s;
+    opacity: 0;
+}
+
+.card.visible {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Tên sản phẩm */
+.product-name {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 15px 0;
+    color: #2c3e50;
+    min-height: 50px;
+}
+
+/* Giá sản phẩm */
+.product-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #e74c3c; /* đỏ nổi bật */
+    margin: 10px 0 25px 0;
+}
+
+/* Nút chi tiết */
+.btn-detail {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-detail:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Thông báo loading / lỗi */
+#product-list p {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+}
+
+/* Fade-in stagger animation */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
 </head>
 <body>
 
-    <div class="header">
-        <h1>BÀI THỰC HÀNH HEADLESS COMMERCE</h1>
-        <div class="student-info">Sinh viên: Bùi Việt Hoàng - MSSV: 23810310241</div>
-    </div>
+<div class="header">
+    <h1>BÀI THỰC HÀNH HEADLESS COMMERCE</h1>
+    <div class="student-info">Sinh viên: Nguyễn Bá Duy Anh - MSSV: 238103102</div>
+</div>
 
-    <div class="container" id="product-list">
-        <p>Đang tải danh sách sản phẩm từ Bagisto API...</p>
-    </div>
+<div class="container" id="product-list">
+    <p>Đang tải danh sách sản phẩm từ Bagisto API...</p>
+</div>
 
-    <script>
-        /**
-         * HÀM GỌI API TỪ BAGISTO SỬ DỤNG FETCH
-         */
-        async function fetchProducts() {
-            try {
-                // Sử dụng Fetch API để gửi yêu cầu POST đến endpoint GraphQL
-                const response = await fetch('http://127.0.0.1:8000/graphql', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    // Body chứa câu truy vấn GraphQL (Query 2)
-                    body: JSON.stringify({
-                        query: `
-                            query {
-                                products {
-                                    id
-                                    name
-                                    price
-                                    description
-                                }
-                            }
-                        `
-                    })
-                });
+<script>
+async function fetchProducts() {
+    try {
+        const response = await fetch('http://127.0.0.1:8000/graphql', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                query: `
+                    query {
+                        products {
+                            id
+                            name
+                            price
+                            description
+                        }
+                    }
+                `
+            })
+        });
 
-                const result = await response.json();
-                
-                // Lấy mảng sản phẩm từ kết quả trả về
-                const products = result.data.products;
-                const listContainer = document.getElementById('product-list');
-                listContainer.innerHTML = ''; // Xóa dòng chữ đang tải
+        const result = await response.json();
+        const products = result.data.products;
+        const listContainer = document.getElementById('product-list');
+        listContainer.innerHTML = '';
 
-                // Duyệt qua danh sách sản phẩm và tạo giao diện thẻ Card
-                products.forEach(product => {
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    
-                    // Định dạng tiền tệ VND (vi-VN) cho giá sản phẩm
-                    const formattedPrice = new Intl.NumberFormat('vi-VN', {
-                        style: 'currency',
-                        currency: 'VND'
-                    }).format(product.price || 0);
+        products.forEach((product, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            const formattedPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(product.price || 0);
+            card.innerHTML = `
+                <h3 class="product-name">${product.name}</h3>
+                <p class="product-price">${formattedPrice}</p>
+                <button class="btn-detail">Chi tiết</button>
+            `;
+            listContainer.appendChild(card);
 
-                    card.innerHTML = `
-                        <h3 class="product-name">${product.name}</h3>
-                        <p class="product-price">${formattedPrice}</p>
-                        <button class="btn-detail">Chi tiết</button>
-                    `;
-                    
-                    listContainer.appendChild(card);
-                });
+            // Hiệu ứng fade-in theo thứ tự
+            setTimeout(() => {
+                card.classList.add('visible');
+                card.style.animation = `fadeInUp 0.6s ease forwards`;
+            }, index * 150);
+        });
 
-            } catch (error) {
-                console.error("Lỗi kết nối API:", error);
-                document.getElementById('product-list').innerHTML = 
-                    "<p style='color:red'>Không thể kết nối API. Hãy kiểm tra 'php artisan serve' và CORS.</p>";
-            }
-        }
+    } catch (error) {
+        console.error("Lỗi kết nối API:", error);
+        document.getElementById('product-list').innerHTML = "<p style='color:red'>Không thể kết nối API. Hãy kiểm tra 'php artisan serve' và CORS.</p>";
+    }
+}
 
-        // Gọi hàm thực thi khi trang web tải xong
-        fetchProducts();
-    </script>
+fetchProducts();
+</script>
+
 </body>
 </html>
